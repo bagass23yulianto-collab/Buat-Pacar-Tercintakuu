@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    background: linear-gradient(135deg, #3d000c 0%, #6b0018 50%, #3d000c 100%);
+    color: #f7e1d7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.screen.active {
+    display: flex;
+    position: relative;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* DEKORASI AMPLOP */
+.envelope-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    font-family: 'Great Vibes', cursive, serif;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.envelope-container {
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    margin: 20px 0;
+}
+
+.envelope {
+    width: 170px;
+    height: 120px;
+    background: #e6c59e;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border: 1px solid #f3dac0;
+    position: relative;
+}
+
+.wax-seal {
+    font-size: 28px;
+    background: #8c001a;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* EFEK KOLASE FOTO BERTUMPUK ROMANTIS (JOURNEY SCREEN) */
+.romantic-collage {
+    position: relative;
+    width: 340px;
+    height: 460px;
+    margin: 20px auto;
+}
+
+.photo-frame {
+    position: absolute;
+    background: #fffdfa;
+    padding: 8px 8px 25px 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Mengatur posisi & kemiringan tumpukan persis seperti video */
+.frame-1 { width: 110px; height: 140px; top: 10px; left: 10px; transform: rotate(-8deg); z-index: 2; }
+.frame-2 { width: 120px; height: 150px; top: 20px; right: 15px; transform: rotate(10deg); z-index: 1; }
+
+.frame-3 { 
+    width: 180px; height: 130px; 
+    top: 150px; left: 80px; 
+    z-index: 5; 
+    background: #fdf5e6; 
+    border: 2px dashed #b58282;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-2deg);
+}
+
+.letter-seal { font-family: 'Georgia', serif; font-size: 1.4rem; color: #5c0011; font-weight: bold; }
+.date-badge { font-size: 0.8rem; color: #888; margin-top: 5px; }
+
+.frame-4 { width: 115px; height: 145px; bottom: 20px; left: 15px; transform: rotate(-5deg); z-index: 3; }
+.frame-5 { width: 110px; height: 140px; bottom: 15px; right: 20px; transform: rotate(6deg); z-index: 4; }
+
+/* AKSESORIS: KUPU-KUPU & BUNGA MAWAR */
+.butterfly { position: absolute; top: 110px; left: 20px; font-size: 28px; z-index: 6; animation: float 4s ease-in-out infinite; }
+.collage-flower-1 { position: absolute; top: 240px; right: 40px; font-size: 32px; z-index: 6; }
+.collage-flower-2 { position: absolute; bottom: 120px; left: 50px; font-size: 35px; z-index: 6; }
+
+/* MENU UTAMA */
+.title { font-size: 2.2rem; margin-bottom: 35px; letter-spacing: 1px; }
+.menu-grid { display: grid; grid-template-columns: repeat(2, 130px); gap: 25px; justify-content: center; }
+.menu-item {
+    background: rgba(255, 182, 193, 0.06);
+    border: 1px solid rgba(255, 182, 193, 0.25);
+    border-radius: 15px;
+    padding: 25px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.menu-item:hover { transform: scale(1.06); background: rgba(255, 182, 193, 0.15); border-color: #ffb6c1; }
+.icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+
+/* BUTTONS */
+.back-btn { background: none; border: 1px solid #e6c59e; color: #e6c59e; padding: 5px 15px; border-radius: 20px; cursor: pointer; margin-bottom: 15px; }
+.next-btn { background: #e6c59e; border: none; color: #3d000c; padding: 8px 25px; border-radius: 20px; cursor: pointer; margin-top: 15px; font-weight: bold; }
+
+/* KOTAK SURAT & LAINNYA */
+.letter-box { background: #fffdfa; color: #3d000c; padding: 30px 20px; border-radius: 15px; max-width: 320px; line-height: 1.6; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+.video-container { width: 100%; max-width: 320px; border-radius: 10px; overflow: hidden; }
+.gallery img { width: 85%; max-width: 260px; margin: 10px 0; border-radius: 10px; border: 4px solid #fff; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
